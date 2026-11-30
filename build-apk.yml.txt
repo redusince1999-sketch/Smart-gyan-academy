@@ -1,0 +1,59 @@
+name: Build Android APK
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: 2. Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 3. Setup Java 17 (Required for Android Gradle)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: 4. Install Capacitor & Generate Android Project
+        run: |
+          npm install
+          npx cap add android
+          npx cap sync android
+
+      - name: 5. Build Debug APK with Gradle
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: 6. Rename APK for Easy Download
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk SmartGyanAcademy.apk
+
+      - name: 7. Upload APK as Downloadable Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SmartGyanAcademy-APK
+          path: SmartGyanAcademy.apk
+          retention-days: 30
+
+      - name: 8. Publish Direct Download APK in GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: SMART GYAN ACADEMY v1.0.${{ github.run_number }}
+          files: SmartGyanAcademy.apk

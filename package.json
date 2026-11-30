@@ -1,0 +1,15 @@
+{
+  "name": "smart-gyan-academy",
+  "version": "1.0.0",
+  "description": "SMART GYAN ACADEMY - Offline Interactive Learning & Quiz Android App",
+  "scripts": {
+    "build": "echo 'Static web app ready'"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
