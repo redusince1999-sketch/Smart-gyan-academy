@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1e293b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Polity Sprints">
+    <title>Polity Sprints - Chapter 1.1: अर्थ एवं उपयोगिता</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom CSS -->
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-blue-500 selection:text-white">
+
+    <!-- Top Header -->
+    <header class="bg-slate-800/90 backdrop-blur border-b border-slate-700/60 sticky top-0 z-50">
+        <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center font-black text-white shadow-lg shadow-blue-500/30">
+                    ⚡
+                </div>
+                <div>
+                    <h1 class="text-sm font-bold text-white tracking-wide">POLITY SPRINTS</h1>
+                    <p class="text-[10px] text-slate-400 font-medium">Chapter 1.1: अर्थ एवं उपयोगिता</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="install-btn" class="hidden text-[11px] font-bold bg-blue-600 hover:bg-blue-500 text-white px-2.5 py-1 rounded-full shadow transition">
+                    📲 Install
+                </button>
+                <div class="bg-slate-900/80 px-3 py-1 rounded-full border border-slate-700">
+                    <span class="text-xs font-semibold text-emerald-400" id="score-counter">Score: 0/4</span>
+                </div>
+            </div>
+        </div>
+        <!-- Progress Bar -->
+        <div class="w-full bg-slate-900 h-1.5">
+            <div id="progress-bar" class="bg-gradient-to-r from-blue-500 to-emerald-400 h-full transition-all duration-300 ease-out" style="width: 10%"></div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-md w-full mx-auto p-4 flex flex-col justify-between overflow-y-auto custom-scrollbar">
+        <!-- Sprint Card Wrapper -->
+        <div id="slide-container" class="my-auto py-2"></div>
+
+        <!-- Navigation Footer -->
+        <div id="nav-footer" class="pt-4 pb-2 border-t border-slate-800 flex items-center justify-between gap-3 mt-auto">
+            <button id="prev-btn" class="flex-1 py-3 px-4 bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-300 font-semibold text-sm rounded-xl transition border border-slate-700/80 disabled:opacity-40 disabled:cursor-not-allowed">
+                ← पिछला (Prev)
+            </button>
+            <span id="slide-indicator" class="text-xs font-mono text-slate-400 px-2">1 / 10</span>
+            <button id="next-btn" class="flex-1 py-3 px-4 bg-blue-600 hover:bg-blue-500 active:scale-95 text-white font-semibold text-sm rounded-xl transition shadow-lg shadow-blue-600/30">
+                अगला (Next) →
+            </button>
+        </div>
+    </main>
+
+    <script>
+        const slides = [
+            // SPRINT 1: Utility Theory
+            {
+                type: 'theory',
+                sprintTitle: 'Sprint 1: राजनीति सिद्धांत की उपयोगिता',
+                tag: 'कहानी की तरह समझें 📖',
+                title: 'राजनीति का GPS/Compass',
+                content: `
+                    <div class="space-y-3 text-slate-300 text-sm leading-relaxed">
+                        <p>सोचिए, एक विशाल समुद्री जहाज (हमारा समाज) बिना किसी नेविगेशन सिस्टम के समुद्र में तैर रहा हो! अगर दिशा की समझ न हो, तो जहाज भटक जाएगा।</p>
+                        <p class="bg-blue-950/60 p-3 rounded-lg border-l-4 border-blue-500 text-blue-200">
+                            <strong>राजनीतिक सिद्धांत (Political Theory)</strong> समाज के लिए वही GPS का काम करता है। यह केवल किताबों में लिखी पुरानी बातें नहीं हैं!
+                        </p>
+                        <p>यह हमें तीन मुख्य शक्तियां प्रदान करता है:</p>
+                        <ul class="list-disc list-inside space-y-1 text-slate-200">
+                            <li>राजनीति विज्ञान को एक <strong>अनुशासन (Discipline)</strong> के रूप में खड़ा करता है।</li>
+                            <li>नए शोध (Research) और तथ्यों के संग्रह को <strong>दिशा व प्रेरणा</strong> देता है।</li>
+                            <li>राजनीतिक घटनाओं की <strong>वैज्ञानिक व्याख्याएं</strong> प्रस्तुत करने में सहायता करता है।</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                type: 'theory',
+                sprintTitle: 'Sprint 1: राजनीति सिद्धांत की उपयोगिता',
+                tag: 'मुख्य बिंदु 🎯',
+                title: 'सिद्धान्त की 5 प्रमुख उपयोगिताएँ',
+                content: `
+                    <div class="grid grid-cols-1 gap-2 text-xs">
+                        <div class="bg-slate-800/80 p-2.5 rounded-lg border border-slate-700 flex items-start gap-2">
+                            <span class="bg-blue-500/20 text-blue-400 font-bold px-1.5 py-0.5 rounded">1</span>
+                            <span><strong>परिवर्तन का साधन:</strong> राजनीतिक बदलाव लाने का माध्यम।</span>
+                        </div>
+                        <div class="bg-slate-800/80 p-2.5 rounded-lg border border-slate-700 flex items-start gap-2">
+                            <span class="bg-blue-500/20 text-blue-400 font-bold px-1.5 py-0.5 rounded">2</span>
+                            <span><strong>तर्क का निर्माण:</strong> राजनीतिक तर्कों का परीक्षण करना।</span>
+                        </div>
+                        <div class="bg-slate-800/80 p-2.5 rounded-lg border border-slate-700 flex items-start gap-2">
+                            <span class="bg-blue-500/20 text-blue-400 font-bold px-1.5 py-0.5 rounded">3</span>
+                            <span><strong>इतिहास व सामाजिक पुन:निर्माण:</strong> इतिहास की सही व्याख्या।</span>
+                        </div>
+                        <div class="bg-slate-800/80 p-2.5 rounded-lg border border-slate-700 flex items-start gap-2">
+                            <span class="bg-blue-500/20 text-blue-400 font-bold px-1.5 py-0.5 rounded">4</span>
+                            <span><strong>विचारधारा व आदर्श:</strong> आदर्शों एवं लक्ष्यों को प्रस्तुत करना।</span>
+                        </div>
+                        <div class="bg-slate-800/80 p-2.5 rounded-lg border border-slate-700 flex items-start gap-2">
+                            <span class="bg-blue-500/20 text-blue-400 font-bold px-1.5 py-0.5 rounded">5</span>
+                            <span><strong>संकट समाधान:</strong> समाज के संकटों को पहचानकर उनका हल खोजना।</span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                type: 'quiz',
+                sprintTitle: 'Sprint 1 Test',
+                tag: 'RPSC School Lecturer 2024 Exam Question ❓',
+                question: 'राजनीतिक सिद्धांत की उपयोगिता के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:',
+                statements: [
+                    'A. राजनीतिक सिद्धांत राजनीति विज्ञान के एक अनुशासन के रूप में अत्यावश्यक है।',
+                    'B. राजनीतिक सिद्धांत अवधारणात्मक विचारबंध के रूप में तथ्य संग्रह एवं शोध को प्रेरणा और दिशा प्रदान करता है।',
+                    'C. राजनीतिक सिद्धांत वैज्ञानिक व्याख्याएँ प्रस्तुत करने में सहायक होता है।'
+                ],
+                options: [
+                    'केवल A और C सही हैं।',
+                    'A, B और C सभी सही हैं।',
+                    'केवल C सही है।',
+                    'केवल A और B सही हैं।'
+                ],
+                correct: 1,
+                explanation: 'व्याख्या: राजनीतिक सिद्धांत अनुशासन के रूप में आवश्यक है, शोध को दिशा देता है और वैज्ञानिक व्याख्याओं में सहायक है। अत: A, B और C तीनों कथन सत्य हैं।'
+            },
+
+            // SPRINT 2: Contextual Approach
+            {
+                type: 'theory',
+                sprintTitle: 'Sprint 2: संदर्भीय दृष्टिकोण (Contextualism)',
+                tag: 'कहानी की तरह समझें 🕰️',
+                title: 'विचारक अपने समय के उत्पाद हैं!',
+                content: `
+                    <div class="space-y-3 text-slate-300 text-sm leading-relaxed">
+                        <p>क्या आप आज के 2026 के नियमों से 500 साल पहले लिखे किसी ग्रन्थ का न्याय कर सकते हैं? बिलकुल नहीं!</p>
+                        <p class="bg-amber-950/60 p-3 rounded-lg border-l-4 border-amber-500 text-amber-200">
+                            <strong>संदर्भवाद (Contextualism):</strong> यह मानता है कि कोई भी विचारक (जैसे प्लेटो, मैकियावेली या हॉब्स) अपने समय की परिस्थितियों की ही उपज होता है।
+                        </p>
+                        <p>इसलिए उनके ग्रंथों और विचारों को उनके <strong>ऐतिहासिक परिप्रेक्ष्य (Historical Context)</strong> में ही भली-भांति समझा जा सकता है।</p>
+                    </div>
+                `
+            },
+            {
+                type: 'theory',
+                sprintTitle: 'Sprint 2: संदर्भीय दृष्टिकोण',
+                tag: 'मेमोरी ट्रिक / Mnemonic 💡',
+                title: 'कैम्ब्रिज स्कूल के समर्थकों को याद रखने की ट्रिक',
+                content: `
+                    <div class="space-y-4">
+                        <div class="bg-gradient-to-r from-indigo-900/60 to-purple-900/60 p-4 rounded-xl border border-indigo-500/40 text-center">
+                            <p class="text-xs text-indigo-300 font-semibold mb-1">🔥 सुपर ट्रिक (नोट्स में लिखी पंक्ति):</p>
+                            <p class="text-base font-bold text-amber-300 tracking-wide">"डन की भी पिकॉक जैसी स्कीन हो गई!"</p>
+                        </div>
+                        <div class="space-y-2 text-xs">
+                            <div class="flex items-center gap-2 bg-slate-800 p-2 rounded border border-slate-700">
+                                <span class="text-emerald-400 font-bold">1. स्कीन:</span>
+                                <span>क्वेंटिन स्कीनर (Quentin Skinner)</span>
+                            </div>
+                            <div class="flex items-center gap-2 bg-slate-800 p-2 rounded border border-slate-700">
+                                <span class="text-emerald-400 font-bold">2. पिकॉक:</span>
+                                <span>जॉन जी.ए. पोकोक (J.G.A. Pocock)</span>
+                            </div>
+                            <div class="flex items-center gap-2 bg-slate-800 p-2 rounded border border-slate-700">
+                                <span class="text-emerald-400 font-bold">3. डन:</span>
+                                <span>जॉन डन (John Dunn)</span>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-slate-400 text-center">ध्यान दें: <strong>एच.आर.जी. ग्रीव्स</strong> संदर्भवाद से सम्बद्ध नहीं हैं!</p>
+                    </div>
+                `
+            },
+            {
+                type: 'quiz',
+                sprintTitle: 'Sprint 2 Test',
+                tag: 'RPSC School Lecturer 2024 Exam Question ❓',
+                question: 'निम्नलिखित में से कौन सा विद्वान राजनीतिक दर्शन में "संदर्भीय दृष्टिकोण" से सम्बद्ध नहीं है?',
+                statements: [],
+                options: [
+                    'क्वेंटिन स्कीनर',
+                    'एच.आर.जी. ग्रीव्स',
+                    'जॉन जी.ए. पोकोक',
+                    'जॉन डन'
+                ],
+                correct: 1,
+                explanation: 'व्याख्या: संदर्भवाद के समर्थक क्वेंटिन स्कीनर, पोकोक और जॉन डन हैं। एच.आर.जी. ग्रीव्स (H.R.G. Greaves) इससे सम्बद्ध नहीं हैं।'
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SMART GYAN ACADEMY | Learn Smart. Practice Daily. Achieve More.</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans Devanagari for crisp Hindi + English rendering -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 5px; height: 5px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.4); border-radius: 10px; }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .animate-shake { animation: shake 0.4s ease-in-out; }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.94) translateY(8px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop { animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        .recording-pulse { animation: pulseRing 1.5s infinite; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col selection:bg-indigo-600 selection:text-white transition-colors duration-200">
+
+    <!-- Global Toast Notification Container (No alert() used) -->
+    <div id="toast-container" class="fixed top-4 right-4 left-4 sm:left-auto sm:w-96 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Global Custom Modal Container (Confirmations, Image Zoom, Quick Modals) -->
+    <div id="modal-backdrop" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-[90] hidden items-center justify-center p-4">
+        <div id="modal-content" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl animate-pop p-5"></div>
+    </div>
+
+    <!-- Main App Root -->
+    <div id="app" class="flex-1 flex flex-col min-h-screen">
+        <!-- Loading Splash -->
+        <div class="flex-1 flex flex-col items-center justify-center p-6 text-center">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-indigo-600 to-blue-500 flex items-center justify-center text-white text-3xl shadow-xl shadow-indigo-500/30 mb-4 animate-bounce">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <h1 class="text-xl font-extrabold tracking-tight">SMART GYAN ACADEMY</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Initializing Offline Database...</p>
+        </div>
+    </div>
+
+    <script>
+    /**
+     * ============================================================================
+     * SMART GYAN ACADEMY - 100% OFFLINE-FIRST ARCHITECTURE
+     * Storage Engine: IndexedDB ('SmartGyanDB') + LocalStorage ('sga_session', 'sga_prefs')
+     * ============================================================================
+     */
+
+    const DB_NAME = 'SmartGyanAcademyDB_v1';
+    const DB_VERSION = 1;
+    let db = null;
+
+    // App Global Reactive State
+    const State = {
+        session: null, // { role: 'admin' | 'student', userId, name, email, avatar }
+        prefs: {
+            darkMode: true,
+            lang: 'hi', // 'hi' | 'en'
+            dailyTarget: 15 // questions per day
+        },
+        // Cached DB collections for instant synchronous UI rendering
+        data: {
+            settings: null,
+            students: [],
+            subjects: [],
+            chapters: [],
+            lessons: [],
+            topics: [],
+            slides: [],
+            audios: [],
+            questions: [],
+            tests: [],
+            announcements: [],
+            progress: [],   // student topic progress
+            attempts: [],   // quiz/test attempts
+            bookmarks: [],  // { id, studentId, itemType: 'topic'|'question', itemId, createdAt }
+            notes: [],      // { id, studentId, topicId, content, updatedAt }
+            wrongBank: []   // { id, studentId, questionId, count, lastWrongAt }
+        },
+        // Navigation & View States
+        route: 'login', // 'login' | 'admin' | 'student'
+        adminTab: 'dashboard',
+        adminSidebarOpen: false,
+        // Admin Editing Context
+        editContext: {
+            subjectId: null,
+            chapterId: null,
+            lessonId: null,
+            topicId: null
+        },
+        // Student Navigation Context
+        studentTab: 'home', // 'home' | 'subjects' | 'tests' | 'progress' | 'profile'
+        studentNav: {
+            subjectId: null,
+            chapterId: null,
+            lessonId: null,
+            topicId: null,
+            sprintStep: 1, // 1: Intro, 2: Slides, 3: Check, 4: MCQ Practice, 6: Completion
+            slideIndex: 0,
+            fullscreenSlide: false,
+            mcqIndex: 0,
+            mcqAttempted: false,
+            mcqSelectedIndices: [],
+            mcqIsCorrect: false,
+            mcqFirstTryCorrectCount: 0,
+            mcqTotalTries: 0,
+            sessionStartTime: null,
+            // Test Mode State
+            activeTest: null, // { title, questions, durationSec, remainingSec, negMark, markPerQ, answers: {}, currentIdx: 0, submitted: false, result: null }
+            testTimerInterval: null
+        },
+        // Audio Recorder State
+        recorder: {
+            mediaRecorder: null,
+            chunks: [],
+            blob: null,
+            url: null,
+            status: 'idle', // 'idle' | 'recording' | 'paused' | 'stopped'
+            seconds: 0,
+            timer: null
+        }
+    };
+
+    // Utility: Simple deterministic hash for local password verification (never plain text in UI)
+    function hashSecret(str) {
+        let hash = 5381;
+        for (let i = 0; i < str.length; i++) {
+            hash = ((hash << 5) + hash) + str.charCodeAt(i);
+        }
+        return 'sga_h_' + (hash >>> 0).toString(16);
+    }
+
+    function uid(prefix = 'id') {
+        return `${prefix}_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`;
+    }
+
+    function escapeHTML(str) {
+        if (!str) return '';
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    // Toast Notification Helper
+    function showToast(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        const colors = {
+            success: 'bg-emerald-600 text-white border-emerald-500',
+            error: 'bg-rose-600 text-white border-rose-500',
+            warning: 'bg-amber-500 text-slate-950 border-amber-400',
+            info: 'bg-indigo-600 text-white border-indigo-500'
+        };
+        const icons = {
+            success: 'fa-circle-check',
+            error: 'fa-circle-exclamation',
+            warning: 'fa-triangle-exclamation',
+            info: 'fa-circle-info'
+        };
+        const toast = document.createElement('div');
+        toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl border text-sm font-medium animate-pop ${colors[type] || colors.info}`;
+        toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span class="flex-1">${escapeHTML(message)}</span>`;
+        container.appendChild(toast);
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            toast.style.transform = 'translateY(-6px)';
+            toast.style.transition = 'all 0.2s ease';
+            setTimeout(() => toast.remove(), 220);
+        }, 3200);
+    }
+
+    // Custom Modal Helpers (Replaces native alert/confirm)
+    function openModal(htmlContent) {
+        const backdrop = document.getElementById('modal-backdrop');
+        const content = document.getElementById('modal-content');
+        content.innerHTML = htmlContent;
+        backdrop.classList.remove('hidden');
+        backdrop.classList.add('flex');
+    }
+
+    function closeModal() {
+        const backdrop = document.getElementById('modal-backdrop');
+        backdrop.classList.add('hidden');
+        backdrop.classList.remove('flex');
+    }
+
+    function confirmAction(title, message, onConfirm, confirmText = 'Confirm', isDanger = true) {
+        openModal(`
+            <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full ${isDanger ? 'bg-rose-500/15 text-rose-500' : 'bg-indigo-500/15 text-indigo-500'} flex items-center justify-center text-lg">
+                        <i class="fa-solid ${isDanger ? 'fa-triangle-exclamation' : 'fa-circle-question'}"></i>
+                    </div>
+                    <h3 class="text-lg font-bold">${escapeHTML(title)}</h3>
+                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHTML(message)}</p>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button onclick="closeModal()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-200 dark:bg-slate-800 hover:opacity-90">Cancel</button>
+                    <button id="modal-confirm-btn" class="px-4 py-2 rounded-xl text-sm font-semibold text-white ${isDanger ? 'bg-rose-600 hover:bg-rose-500' : 'bg-indigo-600 hover:bg-indigo-500'}">${escapeHTML(confirmText)}</button>
+                </div>
+            </div>
+        `);
+        document.getElementById('modal-confirm-btn').onclick = () => {
+            closeModal();
+            onConfirm();
+        };
+    }
+
+    function openImageZoom(src, caption = '') {
+        openModal(`
+            <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-500">Image Preview</span>
+                    <button onclick="closeModal()" class="w-8 h-8 rounded-lg bg-slate-200 dark:bg-slate-800 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="bg-slate-950 rounded-xl overflow-hidden flex items-center justify-center">
+                    <img src="${src}" alt="Zoomed diagram" class="max-h-[70vh] w-auto object-contain">
+                </div>
+                ${caption ? `<p class="text-xs text-center text-slate-500 dark:text-slate-400">${escapeHTML(caption)}</p>` : ''}
+            </div>
+        `);
+    }
+
+    /**
+     * ============================================================================
+     * INDEXEDDB LAYER (Stores Blobs, Base64 Images, Audio, Curriculum, Analytics)
+     * ============================================================================
+     */
+    const STORES = [
+        'settings', 'students', 'subjects', 'chapters', 'lessons', 'topics',
+        'slides', 'audios', 'questions', 'tests', 'announcements',
+        'progress', 'attempts', 'bookmarks', 'notes', 'wrongBank'
+    ];
+
+    function initDB() {
+        return new Promise((resolve, reject) => {
+            const request = indexedDB.open(DB_NAME, DB_VERSION);
+            request.onupgradeneeded = (e) => {
+                const database = e.target.result;
+                STORES.forEach(storeName => {
+                    if (!database.objectStoreNames.contains(storeName)) {
+                        database.createObjectStore(storeName, { keyPath: 'id' });
+                    }
+                });
+            };
+            request.onsuccess = (e) => {
+                db = e.target.result;
+                resolve(db);
+            };
+            request.onerror = (e) => reject(e.target.error);
+        });
+    }
+
+    function dbGetAll(storeName) {
+        return new Promise((resolve, reject) => {
+            const tx = db.transaction(storeName, 'readonly');
+            const store = tx.objectStore(storeName);
+            const req = store.getAll();
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = () => reject(req.error);
+        });
+    }
+
+    function dbPut(storeName, item) {
+        return new Promise((resolve, reject) => {
+            const tx = db.transaction(storeName, 'readwrite');
+            const store = tx.objectStore(storeName);
+            const req = store.put(item);
+            req.onsuccess = () => resolve(item);
+            req.onerror = () => reject(req.error);
+        });
+    }
+
+    function dbDelete(storeName, id) {
+        return new Promise((resolve, reject) => {
+            const tx = db.transaction(storeName, 'readwrite');
+            const store = tx.objectStore(storeName);
+            const req = store.delete(id);
+            req.onsuccess = () => resolve();
+            req.onerror = () => reject(req.error);
+        });
+    }
+
+    async function syncAllFromDB() {
+        for (const s of STORES) {
+            const items = await dbGetAll(s);
+            if (s === 'settings') {
+                State.data.settings = items.find(i => i.id === 'global') || null;
+            } else {
+                State.data[s] = items;
+            }
+        }
+    }
+
+    /**
+     * ============================================================================
+     * PRE-SEEDED DEMO DATA (Indian Polity -> Fundamental Rights -> Art 12 & Art 13)
+     * ============================================================================
+     */
+    async function seedInitialDataIfEmpty() {
+        await syncAllFromDB();
+
+        // 1. Initialize Settings & Admin Password ('Rajesh67' hashed)
+        if (!State.data.settings) {
+            const defaultSettings = {
+                id: 'global',
+                adminPasswordHash: hashSecret('Rajesh67'),
+                quizConfig: {
+                    marksPerQuestion: 2,
+                    negativeMarking: 0.66,
+                    randomQuestions: false,
+                    randomOptions: false,
+                    showExplanationImmediately: true,
+                    maxAttempts: 0 // 0 = unlimited
+                },
+                updatedAt: new Date().toISOString()
+            };
+            await dbPut('settings', defaultSettings);
+        }
+
+        // 2. Seed Demo Student so testing is 1-click
+        if (State.data.students.length === 0) {
+            await dbPut('students', {
+                id: 'stu_demo_01',
+                name: 'Aarav Sharma (Demo)',
+                email: 'aarav.rpsc@smartgyan.local',
+                avatar: '🎓',
+                active: true,
+                xp: 120,
+                streak: 3,
+                lastActiveDate: new Date().toISOString().split('T')[0],
+                registeredAt: new Date(Date.now() - 86400000 * 4).toISOString()
+            });
+        }
+
+        // 3. Seed Curriculum if no subjects exist
+        if (State.data.subjects.length === 0) {
+            const subId = 'sub_polity';
+            await dbPut('subjects', {
+                id: subId,
+                titleHi: 'भारतीय राजव्यवस्था (Indian Polity)',
+                titleEn: 'Indian Polity & Constitution',
+                description: 'RPSC, UPSC, REET एवं SSC परीक्षाओं के लिए संपूर्ण भारतीय संविधान व राजव्यवस्था।',
+                icon: '⚖️',
+                color: 'from-indigo-600 to-blue-600',
+                order: 1,
+                status: 'published',
+                updatedAt: new Date().toISOString()
+            });
+
+            // Additional Sample Subjects
+            await dbPut('subjects', {
+                id: 'sub_raj_gk',
+                titleHi: 'राजस्थान सामान्य ज्ञान (Rajasthan GK)',
+                titleEn: 'Rajasthan History, Art & Culture',
+                description: 'राजस्थान का इतिहास, कला-संस्कृति, भूगोल एवं प्रशासनिक व्यवस्था।',
+                icon: '🏰',
+                color: 'from-amber-600 to-orange-600',
+                order: 2,
+                status: 'published',
+                updatedAt: new Date().toISOString()
+            });
+
+            const chapId = 'chap_fr';
+            await dbPut('chapters', {
+                id: chapId,
+                subjectId: subId,
+                titleHi: 'मौलिक अधिकार (Fundamental Rights - भाग III)',
+                titleEn: 'Fundamental Rights (Part III, Art. 12–35)',
+                description: 'संविधान का मैग्ना कार्टा: अनुच्छेद 12 से 35 तक विस्तृत व्याख्या व PYQs।',
+                order: 1,
+                status: 'published',
+                updatedAt: new Date().toISOString()
+            });
+
+            // Lesson 1: Article 12
+            const les12Id = 'les_art12';
+            await dbPut('lessons', {
+                id: les12Id,
+                chapterId: chapId,
+                titleHi: 'अनुच्छेद 12: राज्य की परिभाषा',
+                titleEn: 'Article 12: Definition of State',
+                order: 1,
+                status: 'published',
+                updatedAt: new Date().toISOString()
+            });
+
+            const top12Id = 'top_art12_def';
+            await dbPut('topics', {
+                id: top12Id,
+                lessonId: les12Id,
+                titleHi: 'अनुच्छेद 12 के अंतर्गत "राज्य" (State) का अर्थ एवं न्यायिक निर्णय',
+                titleEn: 'Meaning of "State" under Article 12 & Landmark Judgments',
+                shortDesc: 'समझें कि मौलिक अधिकार किसके विरुद्ध प्राप्त हैं और "अन्य प्राधिकारी" में कौन शामिल है।',
+                objectives: [
+                    'अनुच्छेद 12 के 4 प्रमुख घटकों को समझना',
+                    'अन्य प्राधिकारी (Other Authorities) पर सुप्रीम कोर्ट के प्रमुख वाद याद करना',
+                    'क्या न्यायपालिका (Judiciary) राज्य की परिभाषा में आती है?'
+                ],
+                durationMin: 8,
+                difficulty: 'Medium',
+                autoSlideSec: 0,
+                order: 1,
+                status: 'published',
+                updatedAt: new Date().toISOString()
+            });
+
+            // Slides for Article 12
+            await dbPut('slides', {
+                id: 'sld_12_1',
+                topicId: top12Id,
+                order: 1,
+                titleHi: 'अनुच्छेद 12: राज्य (State) के 4 प्रमुख अंग',
+                titleEn: 'Article 12: Four Pillars of "State"',
+                bodyHi: 'भाग-III (मौलिक अधिकार) के प्रयोजनों के लिए "राज्य" शब्द में निम्नलिखित 4 संस्थाएं शामिल हैं:\n1. भारत सरकार और संसद (संघ की कार्यपालिका व विधायिका)\n2. प्रत्येक राज्य की सरकार और विधानमंडल (राज्य की कार्यपालिका व विधायिका)\n3. सभी स्थानीय प्राधिकारी (नगर पालिका, पंचायत, जिला बोर्ड, सुधार न्यास)\n4. अन्य प्राधिकारी (भारत के भीतर या भारत सरकार के नियंत्रण के अधीन)',
+                bodyEn: 'For the purposes of Part III (Fundamental Righ
